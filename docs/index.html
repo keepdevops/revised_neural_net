@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>revised_neural_net</title>
+  <meta name="description" content="NumPy stock-price neural net with CLI train and predict tools, plus Tkinter GUIs for OHLCV data, training, prediction, and plots." />
+  <link rel="canonical" href="https://keepdevops.github.io/revised_neural_net/" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,600;0,9..40,700;1,9..40,400&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg0: #0f1a17;
+      --bg1: #163028;
+      --ink: #e8f0eb;
+      --muted: #a7bdb2;
+      --accent: #3ecf8e;
+      --accent-ink: #062016;
+      --line: rgba(232, 240, 235, 0.14);
+      --panel: rgba(10, 22, 18, 0.55);
+      --max: 68rem;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      color: var(--ink);
+      font-family: "DM Sans", sans-serif;
+      background:
+        radial-gradient(1200px 600px at 12% -10%, rgba(62, 207, 142, 0.18), transparent 55%),
+        radial-gradient(900px 500px at 90% 8%, rgba(88, 160, 210, 0.12), transparent 50%),
+        linear-gradient(165deg, var(--bg0), var(--bg1) 48%, #0c1412);
+      min-height: 100vh;
+    }
+    a { color: var(--accent); text-underline-offset: 0.15em; }
+    a:hover { color: #7aefb4; }
+    .wrap { width: min(100% - 2rem, var(--max)); margin-inline: auto; }
+    header {
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--line);
+      backdrop-filter: blur(8px);
+      position: sticky;
+      top: 0;
+      background: rgba(15, 26, 23, 0.72);
+      z-index: 10;
+    }
+    .bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      text-decoration: none;
+      font-size: 1.05rem;
+    }
+    nav { display: flex; gap: 1rem; flex-wrap: wrap; }
+    nav a { color: var(--muted); text-decoration: none; font-size: 0.95rem; }
+    nav a:hover { color: var(--ink); }
+    .hero {
+      padding: 4.5rem 0 3.25rem;
+      animation: rise 700ms ease-out both;
+    }
+    .brand-hero {
+      font-family: "Instrument Serif", serif;
+      font-size: clamp(2.6rem, 7vw, 4.4rem);
+      line-height: 0.95;
+      margin: 0 0 1rem;
+      letter-spacing: -0.02em;
+    }
+    .lede {
+      max-width: 38rem;
+      color: var(--muted);
+      font-size: 1.12rem;
+      line-height: 1.55;
+      margin: 0 0 1.5rem;
+    }
+    .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.72rem 1.1rem;
+      border-radius: 0.45rem;
+      text-decoration: none;
+      font-weight: 600;
+      border: 1px solid transparent;
+      transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+    }
+    .btn:hover { transform: translateY(-1px); }
+    .btn-primary { background: var(--accent); color: var(--accent-ink); }
+    .btn-primary:hover { color: var(--accent-ink); background: #62e0a6; }
+    .btn-ghost {
+      border-color: var(--line);
+      color: var(--ink);
+      background: transparent;
+    }
+    .btn-ghost:hover { border-color: rgba(62, 207, 142, 0.45); color: var(--ink); }
+    section {
+      padding: 3rem 0;
+      border-top: 1px solid var(--line);
+      animation: rise 800ms ease-out both;
+      animation-delay: 120ms;
+    }
+    h2 {
+      font-family: "Instrument Serif", serif;
+      font-size: clamp(1.7rem, 3.5vw, 2.35rem);
+      margin: 0 0 0.65rem;
+      font-weight: 400;
+    }
+    .section-lead {
+      color: var(--muted);
+      max-width: 40rem;
+      margin: 0 0 1.5rem;
+      line-height: 1.55;
+    }
+    .shots {
+      display: grid;
+      gap: 1rem;
+    }
+    @media (min-width: 860px) {
+      .shots { grid-template-columns: 1.15fr 0.85fr; align-items: stretch; }
+    }
+    figure {
+      margin: 0;
+      background: var(--panel);
+      border: 1px solid var(--line);
+      overflow: hidden;
+    }
+    figure img {
+      display: block;
+      width: 100%;
+      height: auto;
+    }
+    figcaption {
+      padding: 0.75rem 0.9rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    pre {
+      margin: 0;
+      padding: 1rem 1.1rem;
+      overflow-x: auto;
+      background: rgba(6, 14, 12, 0.85);
+      border: 1px solid var(--line);
+      color: #d7ebe1;
+      font-size: 0.92rem;
+      line-height: 1.5;
+    }
+    code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .note { color: var(--muted); margin-top: 1rem; }
+    footer {
+      border-top: 1px solid var(--line);
+      padding: 1.75rem 0 2.5rem;
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+    @keyframes rise {
+      from { opacity: 0; transform: translateY(12px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation: none !important;
+        transition: none !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#top">revised_neural_net</a>
+      <nav aria-label="Primary">
+        <a href="#shots">Screenshots</a>
+        <a href="#install">Install</a>
+        <a href="https://github.com/keepdevops/revised_neural_net/releases">Releases</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero" aria-labelledby="hero-title" style="border-top:0;padding-top:4.5rem">
+      <div class="wrap">
+        <h1 class="brand-hero" id="hero-title">revised_neural_net</h1>
+        <p class="lede">
+          NumPy stock-price neural net with CLI train and predict tools, plus Tkinter GUIs for loading OHLCV data, training, predicting, and plotting.
+        </p>
+        <div class="actions">
+          <a class="btn btn-primary" href="#install">Install</a>
+          <a class="btn btn-ghost" href="https://github.com/keepdevops/revised_neural_net/releases">Releases</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="shots" aria-labelledby="shots-title">
+      <div class="wrap">
+        <h2 id="shots-title">Training and 3D views</h2>
+        <p class="section-lead">Plots from model training history and gradient-descent visualization in the toolkit.</p>
+        <div class="shots">
+          <figure>
+            <img src="assets/training-history.png" width="1280" height="419" alt="Training history plot with loss curves" />
+            <figcaption>Training history from an advanced model run.</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/gradient-descent-3d.png" width="1280" height="983" alt="Three-dimensional gradient descent surface visualization" />
+            <figcaption>3D gradient-descent frame from the demo model plots.</figcaption>
+          </figure>
+        </div>
+      </div>
+    </section>
+
+    <section id="install" aria-labelledby="install-title">
+      <div class="wrap">
+        <h2 id="install-title">Install</h2>
+        <p class="section-lead">
+          This site ships install material only. Download the latest release package, or use the install script on Linux when a matching asset is published.
+        </p>
+        <pre><code># Linux: fetch and set up the latest release package
+curl -fsSL https://raw.githubusercontent.com/keepdevops/revised_neural_net/main/install.sh | bash
+
+# Debian/Ubuntu GUI support
+sudo apt-get update
+sudo apt-get install -y python3-tk</code></pre>
+        <p class="note">
+          Full steps: <a href="https://github.com/keepdevops/revised_neural_net/blob/main/INSTALL.md">INSTALL.md</a>.
+          Packages: <a href="https://github.com/keepdevops/revised_neural_net/releases">Releases</a>.
+        </p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p>Apache License 2.0. Product site for revised_neural_net. Application source is not published in this repository.</p>
+    </div>
+  </footer>
+</body>
+</html>
