@@ -7,7 +7,9 @@ This repository publishes install material and release packages. Application sou
 When a Linux-compatible release asset is available:
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/keepdevops/revised_neural_net/main/install.sh | bash
+curl -fsSL https://keepdevops.github.io/revised_neural_net/install.sh | bash
+# fallback if Pages is not live yet:
+# curl -fsSL https://raw.githubusercontent.com/keepdevops/revised_neural_net/main/install.sh | bash
 ```
 
 The script downloads the latest matching asset from [keepdevops/revised_neural_net Releases](https://github.com/keepdevops/revised_neural_net/releases), unpacks it under `~/.revised_neural_net`, creates a Python virtualenv, installs `requirements.txt`, and places launcher scripts in `~/.local/bin` (or a directory you set with `REVISED_NEURAL_NET_BIN_DIR`).
@@ -50,7 +52,7 @@ Requirements match the upstream build and run setup.
 
 ### Debian / Ubuntu
 
-Install Tkinter for the GUIs and `python3-venv` so `install.sh` can create a virtualenv:
+Install Tkinter for GUIs and `python3-venv` so `install.sh` can create a virtualenv:
 
 ```bash
 sudo apt-get update

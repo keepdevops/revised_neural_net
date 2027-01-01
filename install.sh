@@ -144,9 +144,13 @@ setup_venv() {
     die "Python 3.12+ required (found $("${py}" -V 2>&1))"
   fi
 
+  if ! "${py}" -c 'import venv, ensurepip' >/dev/null 2>&1; then
+    die "Python venv/ensurepip missing. On Debian/Ubuntu: sudo apt-get install -y python3.12-venv"
+  fi
+
   echo "Creating virtualenv with ${py}..."
   if ! "${py}" -m venv "${root}/.venv"; then
-    die "failed to create virtualenv. On Debian/Ubuntu install python3.12-venv (or python3-venv), then re-run."
+    die "Failed to create virtualenv. On Debian/Ubuntu: sudo apt-get install -y python3.12-venv"
   fi
   # shellcheck disable=SC1091
   source "${root}/.venv/bin/activate"
