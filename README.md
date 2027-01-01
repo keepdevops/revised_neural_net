@@ -11,12 +11,6 @@ This repository holds the public website and installation material. Runnable pac
 Quick install on Linux when a matching release asset is published:
 
 ```bash
-curl -fsSL https://keepdevops.github.io/revised_neural_net/install.sh | bash
-```
-
-Fallback if Pages is not live yet:
-
-```bash
 curl -fsSL https://raw.githubusercontent.com/keepdevops/revised_neural_net/main/install.sh | bash
 ```
 
