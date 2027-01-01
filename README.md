@@ -8,25 +8,31 @@ This repository holds the public website and installation material. Runnable pac
 
 ## Install
 
-Quick install on Linux when a matching release asset is published:
+One command (Linux or macOS):
 
 ```bash
-curl -fsSL https://raw.githubusercontent.com/keepdevops/revised_neural_net/main/install.sh | bash
+curl -fsSL https://keepdevops.github.io/revised_neural_net/install.sh | bash
 ```
 
-Or download a package from [Releases](https://github.com/keepdevops/revised_neural_net/releases). Full steps: [INSTALL.md](INSTALL.md).
+The installer detects your OS/arch, offers to install missing Python 3.12+ / venv / Tkinter packages (one prompt, or pass `--yes`), downloads the latest release, sets up a venv and launchers, then runs a short health check.
 
-Scripted install targets **Linux** (x86_64 and arm64). Other platforms can unpack a release tarball manually.
+Non-interactive:
+
+```bash
+curl -fsSL https://keepdevops.github.io/revised_neural_net/install.sh | bash -s -- --yes
+```
+
+Fallback if Pages is not live yet: use the same commands with
+`https://raw.githubusercontent.com/keepdevops/revised_neural_net/main/install.sh`.
+
+Full steps and flags: [INSTALL.md](INSTALL.md).
 
 ## System requirements
 
-- Python 3.12+ (verified on 3.12.3)
-- `python3-venv` / `python3.12-venv` on Debian/Ubuntu (for the installer virtualenv)
-- Core Python packages: NumPy, pandas, matplotlib, scikit-learn, Pillow
-- For Debian/Ubuntu installs: `python3-tk` (GUIs) and `python3.12-venv` (installer virtualenv), plus a display or Xvfb for GUIs
-- Optional extras documented in the release package `requirements.txt` (TensorFlow/Keras, duckdb, pyarrow, h5py, polars, and related)
-
-See [INSTALL.md](INSTALL.md) for install options and Debian/Ubuntu package steps.
+- Linux (x86_64, arm64) or macOS (arm64, x86_64)
+- Python 3.12+ with venv and Tkinter (installer can install these)
+- Core Python packages pulled from the release `requirements.txt` (NumPy, pandas, matplotlib, scikit-learn, Pillow)
+- A display or Xvfb for GUIs; CLI train/predict can use `MPLBACKEND=Agg`
 
 ## License
 
