@@ -50,11 +50,11 @@ Requirements match the upstream build and run setup.
 
 ### Debian / Ubuntu
 
-Tkinter is required for the GUIs and for some data-converter dialogs:
+Install Tkinter for the GUIs and `python3-venv` so `install.sh` can create a virtualenv:
 
 ```bash
 sudo apt-get update
-sudo apt-get install -y python3-tk
+sudo apt-get install -y python3-tk python3.12-venv
 ```
 
 Then install the release package with `install.sh` or the manual venv steps above.

@@ -145,7 +145,9 @@ setup_venv() {
   fi
 
   echo "Creating virtualenv with ${py}..."
-  "${py}" -m venv "${root}/.venv"
+  if ! "${py}" -m venv "${root}/.venv"; then
+    die "failed to create virtualenv. On Debian/Ubuntu install python3.12-venv (or python3-venv), then re-run."
+  fi
   # shellcheck disable=SC1091
   source "${root}/.venv/bin/activate"
   python -m pip install -U pip

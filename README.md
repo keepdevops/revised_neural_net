@@ -20,7 +20,7 @@ Or download a package from [Releases](https://github.com/keepdevops/revised_neur
 
 - Python 3.12+ (verified on 3.12.3)
 - Core Python packages: NumPy, pandas, matplotlib, scikit-learn, Pillow
-- For GUIs on Debian/Ubuntu: `python3-tk` and a display (or Xvfb)
+- For Debian/Ubuntu installs: `python3-tk` (GUIs) and `python3.12-venv` (installer virtualenv), plus a display or Xvfb for GUIs
 - Optional extras documented in the release package `requirements.txt` (TensorFlow/Keras, duckdb, pyarrow, h5py, polars, and related)
 
 See [INSTALL.md](INSTALL.md) for install options and Debian/Ubuntu package steps.
